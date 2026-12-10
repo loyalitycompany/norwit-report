@@ -135,6 +135,52 @@ const reports = [
       ['03','Google rozšíril objem návštevnosti','Viac než 10-tisíc kliknutí vytvorilo väčší objem kontaktov a dát pre ďalšiu optimalizáciu.']
     ],
     note: 'Formuláre, hovory, kliknutia na kontakt a žiadosti o trasu sú rozdielne typy akcií a pri obchodnom vyhodnotení sa posudzujú samostatne.'
+  },
+  {
+    id: 'november', number: '11', month: 'November', year: '2026',
+    eyebrow: 'MESAČNÝ PERFORMANCE REPORT',
+    title: 'Rozpočet bližšie<br><em>k dopytu.</em>',
+    intro: 'Rozpočet sme nasmerovali bližšie k aktuálnemu dopytu. Servisná komunikácia priniesla prvé konverzie, regionálne kampane udržali záujem a Google zachytil viac než osemtisíc kliknutí.',
+    kpis: [
+      ['Meta investícia', '499,68 €', 'kontrolovaný mesačný rozpočet'],
+      ['Servisné konverzie', '4', 'nová priorita kampaní'],
+      ['Google kliknutia', '8,35 tis.', 'aktívny záujem'],
+      ['Google konverzie', '105,98', 'vykázané merané akcie']
+    ],
+    metaTitle: 'Rozpočet sa presunul bližšie k dopytu.',
+    metaIntro: 'Slabšia BOF kampaň bola pozastavená a časť investície dostala aktuálna téma zimného servisu. Nové zostavy už v prvom mesiaci priniesli štyri konverzie.',
+    metaMetrics: [
+      ['Investícia', '499,68 €', 'celkový Meta spend'],
+      ['Dosah', '58 653', 'oslovených ľudí'],
+      ['Impresie', '144 727', 'zobrazení reklám'],
+      ['Kliknutia na odkaz', '377', 'prechodov na web'],
+      ['Zobrazenia stránky', '104', 'návštev cieľovej stránky'],
+      ['Frekvencia', '2,47', 'vyvážený kontakt s publikom']
+    ],
+    regionIntro: 'Východ priniesol najviac interakcií a zároveň najnižšiu cenu za interakciu.',
+    regions: [
+      {name:'Východ', value:'706', label:'interakcií · 0,13 €', rows:[['Dosah','18 688'],['Kliknutia','51'],['Zobrazenia stránky','12']]},
+      {name:'Západ', value:'543', label:'interakcií · 0,17 €', rows:[['Dosah','14 155'],['Kliknutia','59'],['Zobrazenia stránky','20']]},
+      {name:'Stred', value:'419', label:'interakcií · 0,22 €', rows:[['Dosah','15 119'],['Kliknutia','55'],['Zobrazenia stránky','14']]}
+    ],
+    highlight: {label:'NOVÁ PRIORITA · ZIMNÝ SERVIS', title:'Presun rozpočtu priniesol prvé merateľné výsledky.', copy:'Kampaň získala najvyššie Meta CTR na odkaz v mesiaci — 0,98 %. Pri investícii 57,39 € priniesla 109 kliknutí, 15 zobrazení cieľovej stránky a štyri konverzie.', value:'4', valueLabel:'konverzie · 14,35 € za výsledok'},
+    googleTitle: 'Vyhľadávanie zostalo silným zdrojom záujmu.',
+    googleIntro: 'Google Ads získal 8,35 tisíca kliknutí a 105,98 vykázanej konverzie pri investícii 2 130 €.',
+    googleTotals: [['Investícia','2 130 €','Google Ads'],['Kliknutia','8,35 tis.','návštevy z kampaní'],['Cena za konverziu','20,14 €','priemer účtu']],
+    campaigns: [
+      {type:'SEARCH',name:'KUBOTA',stats:[['Konverzie','35,99'],['Cena / konverzia','6,74 €'],['Investícia','242,53 €']]},
+      {type:'SEARCH',name:'Všeobecná',stats:[['Konverzie','39'],['Cena / konverzia','13,47 €'],['Investícia','525,45 €']]},
+      {type:'SEARCH',name:'„bager“',stats:[['Konverzie','9'],['Cena / konverzia','39,83 €'],['Investícia','358,50 €']]},
+      {type:'PERFORMANCE MAX',name:'Lokálna kampaň',stats:[['Konverzie','8'],['Cena / konverzia','47,35 €'],['Investícia','378,78 €']]},
+      {type:'VIDEO',name:'Demand Gen',stats:[['Konverzie','7,99'],['Cena / konverzia','45,87 €'],['Investícia','366,55 €']]}
+    ],
+    takeaways: [
+      ['01','Servis ukázal potenciál','Nová priorita priniesla štyri konverzie a najvyššie Meta CTR na odkaz v mesiaci.'],
+      ['02','Východ bol najefektívnejší','706 interakcií pri cene 0,13 € potvrdilo silnú odozvu regionálneho publika.'],
+      ['03','KUBOTA viedla efektivitou','Google Search získal 35,99 konverzie pri cene 6,74 € za výsledok.']
+    ],
+    note: 'Meta konverzie a Google Ads konverzie vychádzajú z rozdielnych meraných akcií. Pri obchodnom vyhodnotení sa majú posudzovať samostatne.',
+    closingNote: 'Rozpočet na Googli sa znižoval postupne, aby sme neovplyvnili chod kampaní. Hoci kampane na Googli minuli 2 130 €, kampane na Mete kvôli presunu rozpočtu na servisovú kampaň dosiahli 499,68 €, čím sa rozpočet udržal v požadovanej výške celkového mesačného kreditu.'
   }
 ];
 
@@ -174,12 +220,16 @@ function renderReport(report, focus = false) {
       <div class="section-title"><div><span class="kicker">ZÁVER MESIACA</span><h3>Čo si z výsledkov odnášame.</h3></div><p>Najdôležitejšie signály pre ďalšie nastavenie kampaní a komunikácie.</p></div>
       <div class="takeaway-grid">${report.takeaways.map(t => `<article><span>${t[0]}</span><h4>${t[1]}</h4><p>${t[2]}</p></article>`).join('')}</div>
       <p class="report-note">${report.note}</p>
+      ${report.closingNote ? `<p class="budget-credit-note">${report.closingNote}</p>` : ''}
       ${nextReport(report)}
     </section>`;
 
   document.querySelectorAll('.month-button').forEach(button => button.setAttribute('aria-selected', String(button.dataset.month === report.id)));
   const activeButton = menu.querySelector(`[data-month="${report.id}"]`);
   activeButton?.scrollIntoView({block:'nearest', inline:'center'});
+  if (activeButton && window.matchMedia('(max-width:760px)').matches) {
+    menu.scrollLeft = Math.max(0, activeButton.offsetLeft - 22);
+  }
   history.replaceState(null, '', `#${report.id}`);
   if (focus) view.focus({preventScroll:true});
 }
@@ -187,7 +237,7 @@ function renderReport(report, focus = false) {
 function nextReport(report) {
   const index = reports.findIndex(item => item.id === report.id);
   const next = reports[index + 1];
-  if (!next) return `<div class="next-report"><p><strong>Október je zatiaľ najnovší report.</strong><br>Ďalší mesiac sa zobrazí v rovnakom menu.</p></div>`;
+  if (!next) return '';
   return `<div class="next-report"><p>Ďalší report: <strong>${next.month} ${next.year}</strong></p><button type="button" data-next="${next.id}">Otvoriť ${next.month.toLowerCase()} →</button></div>`;
 }
 
